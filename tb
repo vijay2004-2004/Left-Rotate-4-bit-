@@ -1,0 +1,13 @@
+module tb_rotate_left;
+    reg [3:0] in;
+    wire [3:0] out;
+
+    rotate_left uut(in, out);
+
+    initial begin
+        $dumpfile("rotl.vcd"); $dumpvars(0, tb_rotate_left);
+        in = 4'b1001; #10;
+        in = 4'b0101; #10;
+        $finish;
+    end
+endmodule
